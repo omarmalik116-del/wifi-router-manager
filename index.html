@@ -1,0 +1,1430 @@
+<!DOCTYPE html>
+<html lang="ckb" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>بەڕێوەبەری ڕاوتەر و وایفای | Wi-Fi Router Manager</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-light: #eff6ff;
+      --success: #10b981;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --bg: #0f172a;
+      --card-bg: #1e293b;
+      --card-border: #334155;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Vazirmatn', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      padding-bottom: 70px;
+    }
+
+    /* Container */
+    .container {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 16px;
+      width: 100%;
+    }
+
+    /* Header */
+    header {
+      background: rgba(30, 41, 59, 0.8);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--card-border);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1.15rem;
+      color: #fff;
+    }
+
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+    }
+
+    .user-pill {
+      background: #334155;
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      color: #cbd5e1;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .logout-btn {
+      background: none;
+      border: none;
+      color: #f87171;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.85rem;
+    }
+
+    /* Tabs */
+    .nav-tabs {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(30, 41, 59, 0.95);
+      backdrop-filter: blur(16px);
+      border-top: 1px solid var(--card-border);
+      display: flex;
+      justify-content: space-around;
+      padding: 8px 12px;
+      z-index: 99;
+    }
+
+    .tab-btn {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn svg {
+      width: 22px;
+      height: 22px;
+      stroke: currentColor;
+    }
+
+    .tab-btn.active {
+      color: #60a5fa;
+      background: rgba(59, 130, 246, 0.15);
+    }
+
+    /* Cards */
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+    }
+
+    .card-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #f1f5f9;
+    }
+
+    /* IP Box */
+    .ip-display {
+      background: linear-gradient(135deg, rgba(37, 99, 235, 0.2), rgba(15, 23, 42, 0.6));
+      border: 1px solid rgba(59, 130, 246, 0.4);
+      border-radius: var(--radius);
+      padding: 20px;
+      text-align: center;
+      margin: 16px 0;
+    }
+
+    .ip-label {
+      font-size: 0.9rem;
+      color: #93c5fd;
+      margin-bottom: 6px;
+    }
+
+    .ip-number {
+      font-size: 2.2rem;
+      font-weight: 800;
+      letter-spacing: 1px;
+      color: #ffffff;
+      direction: ltr;
+      display: inline-block;
+      user-select: all;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .badge-success {
+      background: rgba(16, 185, 129, 0.2);
+      color: #34d399;
+      border: 1px solid rgba(16, 185, 129, 0.4);
+    }
+
+    .badge-info {
+      background: rgba(59, 130, 246, 0.2);
+      color: #93c5fd;
+      border: 1px solid rgba(59, 130, 246, 0.4);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: 12px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-decoration: none;
+      width: 100%;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+    }
+
+    .btn-primary:hover {
+      background: linear-gradient(135deg, #1d4ed8, #1e40af);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: #334155;
+      color: #f1f5f9;
+    }
+
+    .btn-secondary:hover {
+      background: #475569;
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1px solid #475569;
+      color: #cbd5e1;
+    }
+
+    .btn-outline:hover {
+      border-color: #64748b;
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .btn-sm {
+      padding: 6px 12px;
+      font-size: 0.8rem;
+      border-radius: 8px;
+      width: auto;
+    }
+
+    /* Info Grid */
+    .info-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin: 16px 0;
+    }
+
+    .info-box {
+      background: rgba(15, 23, 42, 0.6);
+      border: 1px solid #334155;
+      border-radius: 12px;
+      padding: 12px;
+    }
+
+    .info-box-title {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .info-box-value {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #f8fafc;
+      direction: ltr;
+      text-align: right;
+    }
+
+    /* Forms */
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #cbd5e1;
+      margin-bottom: 6px;
+    }
+
+    .form-input, .form-select, .form-textarea {
+      width: 100%;
+      background: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 10px;
+      padding: 12px 14px;
+      color: #f8fafc;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .form-input:focus, .form-select:focus, .form-textarea:focus {
+      border-color: #3b82f6;
+    }
+
+    .form-textarea {
+      resize: vertical;
+      min-height: 80px;
+    }
+
+    /* Note Card */
+    .note-item {
+      background: rgba(15, 23, 42, 0.8);
+      border: 1px solid #334155;
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 12px;
+    }
+
+    .note-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      border-bottom: 1px solid #334155;
+      padding-bottom: 8px;
+    }
+
+    .note-brand {
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: #60a5fa;
+    }
+
+    .cred-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #1e293b;
+      padding: 8px 12px;
+      border-radius: 8px;
+      margin-bottom: 6px;
+      font-size: 0.9rem;
+    }
+
+    .cred-label {
+      color: var(--text-muted);
+      font-size: 0.8rem;
+    }
+
+    .cred-val {
+      font-family: monospace;
+      font-weight: 600;
+      color: #f1f5f9;
+      direction: ltr;
+    }
+
+    .copy-btn {
+      background: #334155;
+      border: none;
+      color: #94a3b8;
+      border-radius: 6px;
+      padding: 4px 8px;
+      cursor: pointer;
+      font-size: 0.75rem;
+      margin-right: 8px;
+    }
+
+    .copy-btn:hover {
+      color: #fff;
+      background: #475569;
+    }
+
+    /* Step Guide */
+    .step-box {
+      border-right: 3px solid #3b82f6;
+      padding-right: 14px;
+      margin-bottom: 16px;
+    }
+
+    .step-num {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #60a5fa;
+      margin-bottom: 2px;
+    }
+
+    .step-text {
+      font-size: 0.9rem;
+      color: #e2e8f0;
+      line-height: 1.5;
+    }
+
+    /* Modal / Auth Screen */
+    .auth-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.92);
+      backdrop-filter: blur(10px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      padding: 16px;
+    }
+
+    .auth-card {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 20px;
+      padding: 28px 24px;
+      width: 100%;
+      max-width: 420px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+    }
+
+    .auth-title {
+      text-align: center;
+      font-size: 1.3rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+      color: #ffffff;
+    }
+
+    .auth-subtitle {
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 22px;
+    }
+
+    .auth-toggle {
+      text-align: center;
+      margin-top: 16px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .auth-toggle a {
+      color: #60a5fa;
+      cursor: pointer;
+      font-weight: 600;
+      text-decoration: underline;
+    }
+
+    .alert {
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      margin-bottom: 14px;
+    }
+
+    .alert-danger {
+      background: rgba(239, 68, 68, 0.2);
+      color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.4);
+    }
+
+    .alert-success {
+      background: rgba(16, 185, 129, 0.2);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.4);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .spin {
+      animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+      100% { transform: rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Header -->
+  <header>
+    <div class="brand">
+      <div class="brand-icon">📶</div>
+      <div>بەڕێوەبەری وایفای</div>
+    </div>
+    <div id="userHeader" class="user-pill hidden">
+      <span id="userNameDisplay">...</span>
+      <button class="logout-btn" onclick="logout()">دەرچوون</button>
+    </div>
+  </header>
+
+  <!-- Auth Screen (Login / Register) -->
+  <div id="authOverlay" class="auth-overlay">
+    <div class="auth-card">
+      <div style="text-align: center; margin-bottom: 12px; font-size: 40px;">🌐</div>
+      <h2 id="authTitle" class="auth-title">چوونە ژوورەوە</h2>
+      <p id="authSubtitle" class="auth-subtitle">داخڵ بە بۆ بەڕێوەبردنی وایفای و ڕاوتەرەکەت</p>
+
+      <div id="authAlert" class="alert alert-danger hidden"></div>
+
+      <!-- Register Fields -->
+      <div id="nameFieldGroup" class="form-group hidden">
+        <label class="form-label">ناوی بەکارهێنەر</label>
+        <input type="text" id="authName" class="form-input" placeholder="ناوەکەت بنووسە">
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">ئیمەیڵ یان ناو</label>
+        <input type="text" id="authEmail" class="form-input" placeholder="نموونە: user@gmail.com">
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">وشەی نهێنی (پاسۆرد)</label>
+        <input type="password" id="authPassword" class="form-input" placeholder="وشەی نهێنی بنووسە">
+      </div>
+
+      <button id="authSubmitBtn" class="btn btn-primary" onclick="handleAuthSubmit()">
+        چوونە ژوورەوە
+      </button>
+
+      <div class="auth-toggle">
+        <span id="authToggleText">هەژمارت نییە؟</span>
+        <a id="authToggleLink" onclick="toggleAuthMode()">دروستکردنی هەژماری نوێ</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main App Content -->
+  <div class="container">
+
+    <!-- TAB 1: Dashboard (ڕاوتەر و وایفای) -->
+    <div id="tabDashboard" class="tab-content">
+      
+      <!-- Network Status Card -->
+      <div class="card">
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+          <div class="card-title" style="margin-bottom: 0;">
+            <span>پەیوەندی وایفای</span>
+          </div>
+          <button class="btn btn-outline btn-sm" onclick="fetchNetworkStatus()">
+            <span id="refreshIcon">🔄</span> پشکنینەوە
+          </button>
+        </div>
+
+        <!-- IP Hero Box -->
+        <div class="ip-display">
+          <div class="ip-label">ئایپی ڕاوتەر (Default Gateway) دۆزرایەوە:</div>
+          <div class="ip-number" id="displayRouterIP">192.168.0.1</div>
+          <div style="margin-top: 10px;">
+            <span class="badge badge-success" id="connectionBadge">✅ پەیوەستە بە وایفای</span>
+            <span class="badge badge-info" id="vendorBadge" style="margin-right: 6px;">جۆر: دەستنیشان دەکرێت</span>
+          </div>
+        </div>
+
+        <!-- Info Grid -->
+        <div class="info-grid">
+          <div class="info-box">
+            <div class="info-box-title">ناوی وایفای (SSID)</div>
+            <div class="info-box-value" id="displayWifiSSID">پشکنین...</div>
+          </div>
+          <div class="info-box">
+            <div class="info-box-title">خێرایی و هێزی سیگناڵ</div>
+            <div class="info-box-value" id="displaySignal">--</div>
+          </div>
+          <div class="info-box">
+            <div class="info-box-title">ئایپی ئامێرەکەت (Device IP)</div>
+            <div class="info-box-value" id="displayLocalIP">--</div>
+          </div>
+          <div class="info-box">
+            <div class="info-box-title">دۆخی وێبپەیجی ڕاوتەر</div>
+            <div class="info-box-value" id="displayWebStatus">پشکنین...</div>
+          </div>
+        </div>
+
+        <!-- Action Button: Open Router -->
+        <a id="openRouterBtn" href="#" target="_blank" class="btn btn-primary" style="font-size: 1.05rem;">
+          🚀 چوونە ناو لاپەڕەی ڕاوتەرەکە (Open Router Admin)
+        </a>
+      </div>
+
+      <!-- Quick Tips Card -->
+      <div class="card">
+        <div class="card-title">💡 یوزەر و پاسۆردی باوی ڕاوتەرەکان</div>
+        <p style="font-size: 0.85rem; color: #94a3b8; margin-bottom: 12px;">
+          کاتێک کلیک لە دوگمەی سەرەوە دەکەیت بۆ چوونە ناو ڕاوتەرەکە، یەکێک لەم زانیاریانە داخڵ بکە:
+        </p>
+        <div class="cred-row">
+          <div>
+            <span class="cred-label">بۆ TP-Link:</span>
+            <span class="cred-val">admin / admin</span>
+          </div>
+          <button class="copy-btn" onclick="copyText('admin')">کۆپی admin</button>
+        </div>
+        <div class="cred-row">
+          <div>
+            <span class="cred-label">بۆ Tenda:</span>
+            <span class="cred-val">admin یان بەتاڵ (هیچ نییە)</span>
+          </div>
+          <button class="copy-btn" onclick="copyText('admin')">کۆپی admin</button>
+        </div>
+        <div class="cred-row">
+          <div>
+            <span class="cred-label">بۆ Huawei:</span>
+            <span class="cred-val">admin / لەسەر لەزگەی پشتەوە</span>
+          </div>
+          <button class="copy-btn" onclick="copyText('admin')">کۆپی admin</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 2: Wi-Fi Settings Guide (گۆڕینی ناوی وایفای و پاسۆرد) -->
+    <div id="tabWifiGuide" class="tab-content hidden">
+      <div class="card">
+        <div class="card-title">🔑 چۆن ناوی وایفای و وشەی نهێنی دەگۆڕیت؟</div>
+        <p style="font-size: 0.9rem; color: #94a3b8; margin-bottom: 16px;">
+          جۆری ڕاوتەرەکەت هەڵبژێرە بۆ بینینی هەنگاوە دروستەکان و لینکی ڕاستەوخۆ:
+        </p>
+
+        <div class="form-group">
+          <label class="form-label">جۆری ڕاوتەر دیاریبکە:</label>
+          <select id="routerSelectGuide" class="form-select" onchange="renderGuideSteps()">
+            <option value="tplink">TP-Link</option>
+            <option value="tenda">Tenda</option>
+            <option value="huawei">Huawei / 4G</option>
+            <option value="mercusys">Mercusys</option>
+            <option value="mikrotik">MikroTik</option>
+          </select>
+        </div>
+
+        <div id="guideStepsContainer">
+          <!-- Populated by JS -->
+        </div>
+
+        <a id="guideDirectLink" href="#" target="_blank" class="btn btn-primary" style="margin-top: 14px;">
+          🌐 چوونە بەشی ڕێکخستنی وایفای ئەم ڕاوتەرە
+        </a>
+      </div>
+    </div>
+
+    <!-- TAB 3: Notes & Credentials (تێبینیەکان و پاسۆردەکان) -->
+    <div id="tabNotes" class="tab-content hidden">
+      <div class="card">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
+          <div class="card-title" style="margin-bottom: 0;">📝 تێبینی و پاسۆردی ڕاوتەرەکان</div>
+          <button class="btn btn-primary btn-sm" onclick="toggleAddNoteModal()">
+            ➕ تێبینی نوێ
+          </button>
+        </div>
+        <p style="font-size: 0.85rem; color: #94a3b8; margin-bottom: 16px;">
+          لەم بەشەدا دەتوانیت یوزەر و پاسۆرد و تێبینی تایبەت بۆ بەکارهێنەرانی بەرنامەکە بنووسیت و پاشەکەوتی بکەیت.
+        </p>
+
+        <!-- New Note Form (Collapsible) -->
+        <div id="addNoteForm" class="card hidden" style="background: #0f172a; border-color: #3b82f6;">
+          <h4 style="font-size: 1rem; color: #60a5fa; margin-bottom: 12px;">زیادکردنی تێبینی و زانیاری ڕاوتەر</h4>
+          
+          <div class="form-group">
+            <label class="form-label">ناوی براند یان ڕاوتەر *</label>
+            <input type="text" id="noteBrand" class="form-input" placeholder="وەک: TP-Link Archer C6">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">ئایپی ڕاوتەر</label>
+            <input type="text" id="noteIP" class="form-input" placeholder="وەک: 192.168.0.1">
+          </div>
+
+          <div class="info-grid">
+            <div class="form-group">
+              <label class="form-label">ناوی بەکارهێنەر (Username)</label>
+              <input type="text" id="noteUser" class="form-input" placeholder="admin">
+            </div>
+            <div class="form-group">
+              <label class="form-label">وشەی نهێنی (Password)</label>
+              <input type="text" id="notePass" class="form-input" placeholder="admin یان بەتاڵ">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">بەشی گۆڕینی وایفای (شوێن لە ڕاوتەردا)</label>
+            <input type="text" id="notePath" class="form-input" placeholder="Wireless -> Wireless Settings">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">تێبینی زیادە بۆ بەکارهێنەر</label>
+            <textarea id="noteExtra" class="form-textarea" placeholder="هەر تێبینی یان ڕێنماییەک کە بەسوود بێت..."></textarea>
+          </div>
+
+          <div style="display: flex; gap: 10px;">
+            <button class="btn btn-primary" onclick="submitNewNote()">پاشەکەوتکردن</button>
+            <button class="btn btn-secondary" onclick="toggleAddNoteModal()">پاشگەزبوونەوە</button>
+          </div>
+        </div>
+
+        <!-- Notes List -->
+        <div id="notesListContainer">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 4: Profile & Help -->
+    <div id="tabProfile" class="tab-content hidden">
+      <div class="card">
+        <div class="card-title">👤 هەژماری بەکارهێنەر</div>
+        <div style="background: #0f172a; padding: 16px; border-radius: 12px; margin-bottom: 16px;">
+          <div style="font-size: 0.85rem; color: #94a3b8;">ناوی تۆمارکراو:</div>
+          <div id="profileName" style="font-size: 1.1rem; font-weight: 700; color: #fff; margin-bottom: 8px;">--</div>
+          <div style="font-size: 0.85rem; color: #94a3b8;">ئیمەیڵ:</div>
+          <div id="profileEmail" style="font-size: 1rem; color: #93c5fd;">--</div>
+        </div>
+
+        <button class="btn btn-secondary" style="border: 1px solid #ef4444; color: #f87171;" onclick="logout()">
+          دەرچوون لە هەژمار (Logout)
+        </button>
+      </div>
+
+      <div class="card">
+        <div class="card-title">📱 چۆن لەسەر مۆبایل بەکاریبهێنم؟</div>
+        <p style="font-size: 0.9rem; color: #cbd5e1; line-height: 1.6;">
+          کاتێک ئەم بەرنامەیە لەسەر کۆمپیوتەرەکەت کاردەکات:
+          <br>
+          1. مۆبایلەکەت بە هەمان وایفای ببەستەوە.
+          <br>
+          2. وێبگەڕی مۆبایلەکەت (Chrome یان Safari) بکەرەوە و ئەم ئایپییە بنووسە:
+          <br>
+          <strong id="mobileUrlDisplay" style="color: #60a5fa; direction: ltr; display: inline-block; padding: 4px 8px; background: #0f172a; border-radius: 6px; margin-top: 6px;">
+            http://...:4000
+          </strong>
+        </p>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Bottom Navigation Tabs -->
+  <nav class="nav-tabs">
+    <button class="tab-btn active" onclick="switchTab('dashboard')">
+      <svg fill="none" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+      <span>ڕاوتەر</span>
+    </button>
+    <button class="tab-btn" onclick="switchTab('wifiguide')">
+      <svg fill="none" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+      <span>گۆڕینی پاسۆرد</span>
+    </button>
+    <button class="tab-btn" onclick="switchTab('notes')">
+      <svg fill="none" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+      <span>تێبینیەکان</span>
+    </button>
+    <button class="tab-btn" onclick="switchTab('profile')">
+      <svg fill="none" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+      <span>هەژمار</span>
+    </button>
+  </nav>
+
+  <script>
+    let authToken = localStorage.getItem('wifi_app_token') || null;
+    let currentUser = null;
+    let currentRouterIP = '192.168.0.1';
+    let isRegisterMode = false;
+
+    // Router Guides Database
+    const guides = {
+      tplink: {
+        title: 'TP-Link Router',
+        steps: [
+          'کلیک لە دوگمەی چوونە ناو لاپەڕەی ڕاوتەر بکە (یان لە وێبگەڕ بنووسە 192.168.0.1 یان tplinkwifi.net)',
+          'ناوی بەکارهێنەر: admin و وشەی نهێنی: admin بنووسە و بچۆ ژوورەوە.',
+          'لە مێنیوی لای چەپ بڕۆ بۆ: Wireless -> Wireless Settings.',
+          'لە خانەی Wireless Network Name ناوی نوێ بۆ وایفایەکەت دابنێ.',
+          'پاشان بڕۆ بۆ Wireless -> Wireless Security، بژاردەی WPA/WPA2 هەڵبژێرە و لە خانەی Password وشە نهێنییە نوێکەت بنووسە.',
+          'کلیک لە دوگمەی Save بکە و ڕاوتەرەکە پێویستی بە Reboot دەبێت بۆ جێبەجێبوون.'
+        ]
+      },
+      tenda: {
+        title: 'Tenda Router',
+        steps: [
+          'لاپەڕەی ڕاوتەرەکە بکەرەوە (ئایپی: 192.168.0.1 یان tendawifi.com)',
+          'وشەی نهێنی admin بنووسە (یان ئەگەر پاسۆرد دانەنرابێت ڕاستەوخۆ کلیکی Login بکە).',
+          'لە مێنیوی سەرەکی کلیک بکە لەسەر: Wireless Settings.',
+          'خانەی WiFi Name (SSID) دەستکاری بکە بۆ ناوی وایفای نوێ.',
+          'لە خانەی WiFi Password وشە نهێنییە نوێکەت بنووسە (دەبێت لانیکەم 8 پیت یان ژمارە بێت).',
+          'کلیک لە OK بکە. وایفایەکە بۆ چەند چرکەیەک دەبڕێت و بە ناوی نوێ دەستپێدەکاتەوە.'
+        ]
+      },
+      huawei: {
+        title: 'Huawei / 4G Router',
+        steps: [
+          'لاپەڕەی ڕاوتەرەکە بکەرەوە (زۆربەی جار: 192.168.8.1 یان 192.168.1.1)',
+          'بە یوزەری admin و پاسۆردی سەر لەزگەی پشتی ڕاوتەرەکە بچۆ ژوورەوە.',
+          'لە بەشی سەرەوە بڕۆ بۆ: Wi-Fi Settings پاشان Wi-Fi Basic Settings.',
+          'لە خانەی Wi-Fi name ناوی نوێ بنووسە، و لە Wi-Fi password پاسۆردە نوێکەت دابنێ.',
+          'کلیک لە Save بکە.'
+        ]
+      },
+      mercusys: {
+        title: 'Mercusys Router',
+        steps: [
+          'بڕۆ بۆ 192.168.1.1 یان mwlogin.net',
+          'پاسۆردی داخڵبوون بنووسە.',
+          'کلیک لە Wireless بکە.',
+          'ناوی وایفای لە SSID و وشەی نهێنی لە Password بگۆڕە و Save بکە.'
+        ]
+      },
+      mikrotik: {
+        title: 'MikroTik Router',
+        steps: [
+          'بڕۆ بۆ 192.168.88.1 لە ڕێگەی وێبگەڕ (WebFig) یان بەرنامەی Winbox.',
+          'یوزەر admin و پاسۆرد بەتاڵە ئەگەر نەگۆڕدرابێت.',
+          'بڕۆ بۆ بەشی Wireless -> Interfaces بۆ ناوی وایفای.',
+          'بڕۆ بۆ Security Profiles بۆ گۆڕینی وشەی نهێنی لە WPA2 Pre-Shared Key.'
+        ]
+      }
+    };
+
+    // Initialize App
+    window.onload = function() {
+      checkAuthStatus();
+      renderGuideSteps();
+    };
+
+    // Toggle Auth Mode (Login vs Register)
+    function toggleAuthMode() {
+      isRegisterMode = !isRegisterMode;
+      const title = document.getElementById('authTitle');
+      const subtitle = document.getElementById('authSubtitle');
+      const btn = document.getElementById('authSubmitBtn');
+      const toggleText = document.getElementById('authToggleText');
+      const toggleLink = document.getElementById('authToggleLink');
+      const nameGroup = document.getElementById('nameFieldGroup');
+      hideAuthAlert();
+
+      if (isRegisterMode) {
+        title.innerText = 'دروستکردنی هەژمار';
+        subtitle.innerText = 'تکایە زانیاریەکانت پڕبکەرەوە بۆ هەژماری نوێ';
+        btn.innerText = 'تۆمارکردن و دەستپێکردن';
+        toggleText.innerText = 'پێشتر هەژمارت دروستکردووە؟';
+        toggleLink.innerText = 'چوونە ژوورەوە';
+        nameGroup.classList.remove('hidden');
+      } else {
+        title.innerText = 'چوونە ژوورەوە';
+        subtitle.innerText = 'داخڵ بە بۆ بەڕێوەبردنی وایفای و ڕاوتەرەکەت';
+        btn.innerText = 'چوونە ژوورەوە';
+        toggleText.innerText = 'هەژمارت نییە؟';
+        toggleLink.innerText = 'دروستکردنی هەژماری نوێ';
+        nameGroup.classList.add('hidden');
+      }
+    }
+
+    function showAuthAlert(msg) {
+      const el = document.getElementById('authAlert');
+      el.innerText = msg;
+      el.classList.remove('hidden');
+    }
+
+    function hideAuthAlert() {
+      document.getElementById('authAlert').classList.add('hidden');
+    }
+
+    // Authentication Logic (Supports both Backend and Standalone Client-side / GitHub Pages)
+    async function handleAuthSubmit() {
+      hideAuthAlert();
+      const email = document.getElementById('authEmail').value.trim();
+      const password = document.getElementById('authPassword').value;
+      const name = document.getElementById('authName').value.trim();
+
+      if (!email || !password || (isRegisterMode && !name)) {
+        return showAuthAlert('تکایە هەموو خانە پێویستەکان پڕبکەرەوە');
+      }
+
+      // Try backend first; if backend unavailable (e.g. GitHub Pages / static hosting), use local storage
+      const endpoint = isRegisterMode ? '/api/auth/register' : '/api/auth/login';
+      const bodyData = isRegisterMode ? { name, email, password } : { email, password };
+
+      try {
+        const res = await fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(bodyData)
+        });
+        if (res.ok) {
+          const data = await res.json();
+          if (!data.success) {
+            return showAuthAlert(data.message || 'هەڵەیەک ڕوویدا');
+          }
+          authToken = data.token;
+          localStorage.setItem('wifi_app_token', authToken);
+          currentUser = data.user;
+          localStorage.setItem('wifi_app_user', JSON.stringify(currentUser));
+          return onAuthSuccess();
+        }
+      } catch (err) {
+        // Backend not found - fallback to Standalone Browser Mode
+      }
+
+      // Standalone Browser Mode (GitHub Pages / Cloud Static)
+      let localUsers = JSON.parse(localStorage.getItem('app_saved_users') || '[]');
+      if (isRegisterMode) {
+        const existing = localUsers.find(u => u.email.toLowerCase() === email.toLowerCase());
+        if (existing) {
+          return showAuthAlert('ئەم ئیمەیڵە پێشتر تۆمارکراوە');
+        }
+        const newUser = { id: 'u_' + Date.now(), name, email, password };
+        localUsers.push(newUser);
+        localStorage.setItem('app_saved_users', JSON.stringify(localUsers));
+        currentUser = { id: newUser.id, name: newUser.name, email: newUser.email };
+        authToken = 'local_' + Date.now();
+        localStorage.setItem('wifi_app_token', authToken);
+        localStorage.setItem('wifi_app_user', JSON.stringify(currentUser));
+        onAuthSuccess();
+      } else {
+        const user = localUsers.find(u => u.email.toLowerCase() === email.toLowerCase() && u.password === password);
+        if (!user && !(email === 'admin@example.com' && password === 'password123')) {
+          return showAuthAlert('ئیمەیڵ یان وشەی نهێنی هەڵەیە (یان سەرەتا هەژمار دروستبکە)');
+        }
+        currentUser = user ? { id: user.id, name: user.name, email: user.email } : { id: '1', name: 'بەڕێوەبەر', email };
+        authToken = 'local_' + Date.now();
+        localStorage.setItem('wifi_app_token', authToken);
+        localStorage.setItem('wifi_app_user', JSON.stringify(currentUser));
+        onAuthSuccess();
+      }
+    }
+
+    async function checkAuthStatus() {
+      if (!authToken) {
+        document.getElementById('authOverlay').classList.remove('hidden');
+        return;
+      }
+
+      // Restore user from local storage
+      const savedUser = localStorage.getItem('wifi_app_user');
+      if (savedUser) {
+        try {
+          currentUser = JSON.parse(savedUser);
+          onAuthSuccess();
+          return;
+        } catch(e) {}
+      }
+
+      try {
+        const res = await fetch('/api/auth/me', {
+          headers: { 'Authorization': `Bearer ${authToken}` }
+        });
+        const data = await res.json();
+        if (data.success) {
+          currentUser = data.user;
+          onAuthSuccess();
+        } else {
+          logout();
+        }
+      } catch (e) {
+        // If standalone, keep logged in
+        onAuthSuccess();
+      }
+    }
+
+    function onAuthSuccess() {
+      document.getElementById('authOverlay').classList.add('hidden');
+      document.getElementById('userHeader').classList.remove('hidden');
+      document.getElementById('userNameDisplay').innerText = currentUser ? currentUser.name : 'بەکارهێنەر';
+      document.getElementById('profileName').innerText = currentUser ? currentUser.name : '';
+      document.getElementById('profileEmail').innerText = currentUser ? currentUser.email : '';
+      
+      // Load Data
+      fetchNetworkStatus();
+      loadNotes();
+    }
+
+    function logout() {
+      authToken = null;
+      currentUser = null;
+      localStorage.removeItem('wifi_app_token');
+      document.getElementById('userHeader').classList.add('hidden');
+      document.getElementById('authOverlay').classList.remove('hidden');
+    }
+
+    // Switch Tabs
+    function switchTab(tabName) {
+      document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+      document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+
+      if (tabName === 'dashboard') {
+        document.getElementById('tabDashboard').classList.remove('hidden');
+        document.querySelectorAll('.tab-btn')[0].classList.add('active');
+      } else if (tabName === 'wifiguide') {
+        document.getElementById('tabWifiGuide').classList.remove('hidden');
+        document.querySelectorAll('.tab-btn')[1].classList.add('active');
+      } else if (tabName === 'notes') {
+        document.getElementById('tabNotes').classList.remove('hidden');
+        document.querySelectorAll('.tab-btn')[2].classList.add('active');
+      } else if (tabName === 'profile') {
+        document.getElementById('tabProfile').classList.remove('hidden');
+        document.querySelectorAll('.tab-btn')[3].classList.add('active');
+      }
+    }
+
+    // Fetch Network Status (Works both on Local Server and Cloud Server)
+    async function fetchNetworkStatus() {
+      const refreshIcon = document.getElementById('refreshIcon');
+      refreshIcon.classList.add('spin');
+
+      try {
+        const res = await fetch('/api/network/status', {
+          headers: { 'Authorization': `Bearer ${authToken}` }
+        });
+        const json = await res.json();
+        const d = (json.success && json.data) ? json.data : {};
+
+        // If running on cloud server, the detected gateway might be cloud internal IP
+        const isCloudServer = window.location.hostname !== 'localhost' && window.location.hostname !== '127.0.0.1' && !window.location.hostname.startsWith('192.168.') && !window.location.hostname.startsWith('172.');
+
+        if (!isCloudServer && d.routerIP) {
+          updateNetworkUI(d.routerIP, d.wifiSSID, d.wifiSignal, d.localIP, d.probe);
+        } else {
+          // Cloud mode: run Client-Side Local Router Scanner directly from user's phone/browser
+          document.getElementById('displayWifiSSID').innerText = 'وایفای ناوخۆیی';
+          document.getElementById('displaySignal').innerText = 'پەیوەستە';
+          document.getElementById('displayLocalIP').innerText = 'ئامێری تۆ';
+          document.getElementById('displayWebStatus').innerText = 'پشکنینی ئایپی...';
+          await scanLocalRoutersFromBrowser();
+        }
+      } catch (e) {
+        console.error(e);
+        await scanLocalRoutersFromBrowser();
+      } finally {
+        setTimeout(() => refreshIcon.classList.remove('spin'), 500);
+      }
+    }
+
+    function updateNetworkUI(routerIP, ssid, signal, localIP, probe) {
+      currentRouterIP = routerIP;
+      document.getElementById('displayRouterIP').innerText = routerIP;
+      document.getElementById('displayWifiSSID').innerText = ssid || 'وایفای پەیوەستکراو';
+      document.getElementById('displaySignal').innerText = signal || 'باش';
+      document.getElementById('displayLocalIP').innerText = localIP || 'ناوخۆیی';
+
+      const openBtn = document.getElementById('openRouterBtn');
+      openBtn.href = `http://${routerIP}`;
+
+      const guideLink = document.getElementById('guideDirectLink');
+      guideLink.href = `http://${routerIP}`;
+
+      const vendorBadge = document.getElementById('vendorBadge');
+      const webStatus = document.getElementById('displayWebStatus');
+
+      if (probe && probe.reachable) {
+        vendorBadge.innerText = 'ڕاوتەر: ' + (probe.vendor || 'چالاکە');
+        webStatus.innerText = 'ئۆنلاینە (پۆرت 80 کراوەیە)';
+        webStatus.style.color = '#34d399';
+      } else {
+        vendorBadge.innerText = 'ڕاوتەری وایفای';
+        webStatus.innerText = 'ئامادەیە بۆ چوونە ژوورەوە';
+        webStatus.style.color = '#93c5fd';
+      }
+    }
+
+    // Client-side Local Router Scanner for Cloud deployments
+    async function scanLocalRoutersFromBrowser() {
+      const commonGateways = [
+        '192.168.0.1',
+        '192.168.1.1',
+        '192.168.8.1',
+        '192.168.88.1',
+        '192.168.100.1',
+        '10.0.0.1',
+        '172.20.10.1'
+      ];
+
+      document.getElementById('displayWebStatus').innerText = 'پشکنینی وایفای ناوخۆ...';
+      let found = false;
+
+      for (const ip of commonGateways) {
+        try {
+          const detected = await probeLocalIP(ip);
+          if (detected) {
+            updateNetworkUI(ip, 'وایفای ناوخۆیی', '100%', 'مۆبایلەکەت', { reachable: true, vendor: 'دۆزرایەوە' });
+            found = true;
+            break;
+          }
+        } catch (err) {
+          // continue
+        }
+      }
+
+      if (!found) {
+        // Default to most common 192.168.0.1 / 192.168.1.1
+        updateNetworkUI('192.168.0.1', 'وایفای ناوخۆیی', 'باش', 'مۆبایلەکەت', { reachable: false, vendor: '192.168.0.1 یان 192.168.1.1' });
+      }
+    }
+
+    function probeLocalIP(ip) {
+      return new Promise((resolve) => {
+        const timeout = 1200;
+        const img = new Image();
+        let timer = setTimeout(() => {
+          img.src = '';
+          resolve(false);
+        }, timeout);
+
+        img.onload = () => {
+          clearTimeout(timer);
+          resolve(true);
+        };
+        img.onerror = () => {
+          // Even on error (CORS or 404), if it errors quickly it means the IP responded!
+          clearTimeout(timer);
+          resolve(true);
+        };
+        img.src = `http://${ip}/favicon.ico?_t=${Date.now()}`;
+      });
+    }
+
+    // Render Steps for Wi-Fi Guide
+    function renderGuideSteps() {
+      const brand = document.getElementById('routerSelectGuide').value;
+      const g = guides[brand] || guides.tplink;
+      const container = document.getElementById('guideStepsContainer');
+
+      let html = '';
+      g.steps.forEach((step, idx) => {
+        html += `
+          <div class="step-box">
+            <div class="step-num">هەنگاوی ${idx + 1}</div>
+            <div class="step-text">${step}</div>
+          </div>
+        `;
+      });
+      container.innerHTML = html;
+    }
+
+    // Default notes presets
+    const fallbackNotes = [
+      {
+        id: 'default-1',
+        brand: 'TP-Link (باو)',
+        ip: '192.168.0.1 یان 192.168.1.1',
+        defaultUsername: 'admin',
+        defaultPassword: 'admin',
+        wifiSettingsPath: 'Wireless -> Wireless Settings',
+        notes: 'لە زۆربەی مۆدێلە نوێیەکان دەتوانیت لە ڕێگەی tplinkwifi.net بچیتە ناویەوە.'
+      },
+      {
+        id: 'default-2',
+        brand: 'Tenda',
+        ip: '192.168.0.1',
+        defaultUsername: 'admin',
+        defaultPassword: 'بەتاڵە (هیچ نییە) یان admin',
+        wifiSettingsPath: 'Wireless Settings -> WiFi Name & Password',
+        notes: 'لە تێندا بە شێوەی ئاسایی تەنها کلیکی Login دەکەیت بەبێ پاسۆرد.'
+      },
+      {
+        id: 'default-3',
+        brand: 'Huawei / 4G Routers',
+        ip: '192.168.8.1 یان 192.168.1.1',
+        defaultUsername: 'admin',
+        defaultPassword: 'admin یان لەسەر لەزگەی پشتی ڕاوتەرەکە',
+        wifiSettingsPath: 'Wi-Fi Settings -> Wi-Fi Basic Settings',
+        notes: 'پاسۆردی سەرەتایی لەسەر لەزگەی بنکەی ڕاوتەرەکە چاپکراوە.'
+      },
+      {
+        id: 'default-4',
+        brand: 'Mercusys',
+        ip: '192.168.1.1 یان mwlogin.net',
+        defaultUsername: 'admin',
+        defaultPassword: 'لە یەکەم چوونە ژوورەوە داوات لێدەکات پاسۆردێک دابنێیت',
+        wifiSettingsPath: 'Wireless -> Basic Settings',
+        notes: 'بەشێکی زۆری وەک TP-Link کاردەکات.'
+      },
+      {
+        id: 'default-5',
+        brand: 'MikroTik',
+        ip: '192.168.88.1',
+        defaultUsername: 'admin',
+        defaultPassword: 'بەتاڵە (Blank) ئەگەر نەگۆڕدرابێت',
+        wifiSettingsPath: 'Wireless -> Security Profiles',
+        notes: 'دەتوانرێت بە بەرنامەی Winbox یان ڕاستەوخۆ بە وێبگەڕ (WebFig) بکرێتەوە.'
+      }
+    ];
+
+    // Load Notes
+    async function loadNotes() {
+      try {
+        const res = await fetch('/api/notes', {
+          headers: { 'Authorization': `Bearer ${authToken}` }
+        });
+        if (res.ok) {
+          const data = await res.json();
+          if (data.success && data.notes) {
+            return renderNotes(data.notes);
+          }
+        }
+      } catch (e) {}
+
+      // Fallback: localStorage
+      let localNotes = JSON.parse(localStorage.getItem('app_saved_notes') || 'null');
+      if (!localNotes || !localNotes.length) {
+        localNotes = fallbackNotes;
+        localStorage.setItem('app_saved_notes', JSON.stringify(localNotes));
+      }
+      renderNotes(localNotes);
+    }
+
+    async function submitNewNote() {
+      const brand = document.getElementById('noteBrand').value.trim();
+      const ip = document.getElementById('noteIP').value.trim();
+      const defaultUsername = document.getElementById('noteUser').value.trim();
+      const defaultPassword = document.getElementById('notePass').value.trim();
+      const wifiSettingsPath = document.getElementById('notePath').value.trim();
+      const notes = document.getElementById('noteExtra').value.trim();
+
+      if (!brand) {
+        alert('تکایە ناوی براندی ڕاوتەرەکە بنووسە');
+        return;
+      }
+
+      const newNoteObj = {
+        id: 'note_' + Date.now(),
+        brand,
+        ip,
+        defaultUsername: defaultUsername || 'admin',
+        defaultPassword: defaultPassword || '',
+        wifiSettingsPath,
+        notes
+      };
+
+      try {
+        const res = await fetch('/api/notes', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${authToken}`
+          },
+          body: JSON.stringify(newNoteObj)
+        });
+        if (res.ok) {
+          const data = await res.json();
+          if (data.success) {
+            resetNoteForm();
+            return loadNotes();
+          }
+        }
+      } catch (e) {}
+
+      // Standalone Fallback
+      let localNotes = JSON.parse(localStorage.getItem('app_saved_notes') || '[]');
+      if (!localNotes.length) localNotes = [...fallbackNotes];
+      localNotes.unshift(newNoteObj);
+      localStorage.setItem('app_saved_notes', JSON.stringify(localNotes));
+      resetNoteForm();
+      loadNotes();
+    }
+
+    function resetNoteForm() {
+      toggleAddNoteModal();
+      document.getElementById('noteBrand').value = '';
+      document.getElementById('noteIP').value = '';
+      document.getElementById('noteUser').value = '';
+      document.getElementById('notePass').value = '';
+      document.getElementById('notePath').value = '';
+      document.getElementById('noteExtra').value = '';
+    }
+
+    async function deleteNote(id) {
+      if (!confirm('دڵنیایت لە سڕینەوەی ئەم تێبینییە؟')) return;
+      try {
+        const res = await fetch(`/api/notes/${id}`, {
+          method: 'DELETE',
+          headers: { 'Authorization': `Bearer ${authToken}` }
+        });
+        if (res.ok) return loadNotes();
+      } catch (e) {}
+
+      // Standalone Fallback
+      let localNotes = JSON.parse(localStorage.getItem('app_saved_notes') || '[]');
+      localNotes = localNotes.filter(n => n.id !== id);
+      localStorage.setItem('app_saved_notes', JSON.stringify(localNotes));
+      loadNotes();
+    }
+
+    function renderNotes(notes) {
+      const container = document.getElementById('notesListContainer');
+      if (!notes.length) {
+        container.innerHTML = '<div style="color: #94a3b8; text-align: center; padding: 20px;">هیچ تێبینیەک نییە</div>';
+        return;
+      }
+
+      let html = '';
+      notes.forEach(n => {
+        html += `
+          <div class="note-item">
+            <div class="note-header">
+              <div class="note-brand">${escapeHtml(n.brand)}</div>
+              <div style="display: flex; gap: 8px;">
+                <button class="btn btn-outline btn-sm" onclick="deleteNote('${n.id}')" style="color: #ef4444; border-color: rgba(239, 68, 68, 0.3);">سڕینەوە</button>
+              </div>
+            </div>
+            
+            ${n.ip ? `
+            <div class="cred-row">
+              <span class="cred-label">ئایپی باو:</span>
+              <span class="cred-val">${escapeHtml(n.ip)}</span>
+              <button class="copy-btn" onclick="copyText('${n.ip}')">کۆپی</button>
+            </div>` : ''}
+
+            <div class="cred-row">
+              <span class="cred-label">ناوی بەکارهێنەر (Username):</span>
+              <span class="cred-val">${escapeHtml(n.defaultUsername || 'admin')}</span>
+              <button class="copy-btn" onclick="copyText('${n.defaultUsername || 'admin'}')">کۆپی</button>
+            </div>
+
+            <div class="cred-row">
+              <span class="cred-label">وشەی نهێنی (Password):</span>
+              <span class="cred-val">${escapeHtml(n.defaultPassword || 'بەتاڵ')}</span>
+              <button class="copy-btn" onclick="copyText('${n.defaultPassword || ''}')">کۆپی</button>
+            </div>
+
+            ${n.wifiSettingsPath ? `
+            <div style="font-size: 0.85rem; color: #93c5fd; margin-top: 8px;">
+              📁 شوێنی گۆڕینی وایفای: <strong>${escapeHtml(n.wifiSettingsPath)}</strong>
+            </div>` : ''}
+
+            ${n.notes ? `
+            <div style="font-size: 0.85rem; color: #cbd5e1; background: rgba(0,0,0,0.3); padding: 8px 12px; border-radius: 8px; margin-top: 8px;">
+              💬 ${escapeHtml(n.notes)}
+            </div>` : ''}
+          </div>
+        `;
+      });
+      container.innerHTML = html;
+    }
+
+    function toggleAddNoteModal() {
+      const form = document.getElementById('addNoteForm');
+      form.classList.toggle('hidden');
+    }
+
+    async function submitNewNote() {
+      const brand = document.getElementById('noteBrand').value.trim();
+      const ip = document.getElementById('noteIP').value.trim();
+      const defaultUsername = document.getElementById('noteUser').value.trim();
+      const defaultPassword = document.getElementById('notePass').value.trim();
+      const wifiSettingsPath = document.getElementById('notePath').value.trim();
+      const notes = document.getElementById('noteExtra').value.trim();
+
+      if (!brand) {
+        alert('تکایە ناوی براندی ڕاوتەرەکە بنووسە');
+        return;
+      }
+
+      try {
+        const res = await fetch('/api/notes', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${authToken}`
+          },
+          body: JSON.stringify({ brand, ip, defaultUsername, defaultPassword, wifiSettingsPath, notes })
+        });
+        const data = await res.json();
+        if (data.success) {
+          toggleAddNoteModal();
+          // Reset form
+          document.getElementById('noteBrand').value = '';
+          document.getElementById('noteIP').value = '';
+          document.getElementById('noteUser').value = '';
+          document.getElementById('notePass').value = '';
+          document.getElementById('notePath').value = '';
+          document.getElementById('noteExtra').value = '';
+          loadNotes();
+        }
+      } catch (e) {
+        alert('هەڵەیەک ڕوویدا لە کاتی پاشەکەوتکردن');
+      }
+    }
+
+    async function deleteNote(id) {
+      if (!confirm('دڵنیایت لە سڕینەوەی ئەم تێبینییە؟')) return;
+      try {
+        await fetch(`/api/notes/${id}`, {
+          method: 'DELETE',
+          headers: { 'Authorization': `Bearer ${authToken}` }
+        });
+        loadNotes();
+      } catch (e) {
+        alert('سڕینەوە سەرکەوتوو نەبوو');
+      }
+    }
+
+    function copyText(txt) {
+      navigator.clipboard.writeText(txt).then(() => {
+        alert('کۆپیکرا: ' + txt);
+      });
+    }
+
+    function escapeHtml(string) {
+      if (!string) return '';
+      return String(string).replace(/[&<>"'`=\/]/g, function (s) {
+        return {
+          '&': '&amp;',
+          '<': '&lt;',
+          '>': '&gt;',
+          '"': '&quot;',
+          "'": '&#39;',
+          '/': '&#x2F;'
+        }[s];
+      });
+    }
+  </script>
+</body>
+</html>
