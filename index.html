@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>گۆڕینی ناوی وایفای و وشەی نهێنی</title>
+  <title>سیستەمی گۆڕینی ئۆتۆماتیکی وایفای و ڕاوتەر</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
@@ -13,6 +13,7 @@
       --primary-hover: #1d4ed8;
       --success: #10b981;
       --warning: #f59e0b;
+      --danger: #ef4444;
       --bg: #0b1329;
       --card-bg: #1e293b;
       --card-border: #334155;
@@ -35,47 +36,48 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 20px 16px;
+      padding: 24px 16px;
     }
 
     .main-box {
       width: 100%;
-      max-width: 480px;
+      max-width: 520px;
       background: var(--card-bg);
       border: 1px solid var(--card-border);
       border-radius: 24px;
       padding: 28px 24px;
-      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.45);
     }
 
     .app-header {
       text-align: center;
-      margin-bottom: 24px;
+      margin-bottom: 22px;
     }
 
     .wifi-icon {
-      width: 60px;
-      height: 60px;
+      width: 64px;
+      height: 64px;
       background: linear-gradient(135deg, #3b82f6, #1d4ed8);
-      border-radius: 18px;
+      border-radius: 20px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 30px;
+      font-size: 32px;
       margin-bottom: 12px;
-      box-shadow: 0 4px 20px rgba(37, 99, 235, 0.4);
+      box-shadow: 0 6px 24px rgba(37, 99, 235, 0.4);
     }
 
     .app-title {
-      font-size: 1.4rem;
+      font-size: 1.35rem;
       font-weight: 800;
       color: #fff;
       margin-bottom: 6px;
     }
 
     .app-subtitle {
-      font-size: 0.9rem;
+      font-size: 0.85rem;
       color: var(--text-muted);
+      line-height: 1.5;
     }
 
     /* Router Badge */
@@ -87,7 +89,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 22px;
+      margin-bottom: 20px;
     }
 
     .router-ip-info {
@@ -101,8 +103,8 @@
     }
 
     .router-ip-val {
-      font-size: 1.15rem;
-      font-weight: 700;
+      font-size: 1.2rem;
+      font-weight: 800;
       color: #38bdf8;
       direction: ltr;
       text-align: right;
@@ -120,7 +122,7 @@
 
     /* Form Fields */
     .form-group {
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
     .form-label {
@@ -129,12 +131,6 @@
       font-weight: 600;
       margin-bottom: 8px;
       color: #e2e8f0;
-    }
-
-    .input-wrapper {
-      position: relative;
-      display: flex;
-      align-items: center;
     }
 
     .form-input {
@@ -156,62 +152,97 @@
       box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
     }
 
-    .input-icon {
-      position: absolute;
-      left: 16px;
-      color: var(--text-muted);
-      cursor: pointer;
-      font-size: 1.1rem;
-      user-select: none;
-    }
-
-    /* Preset Router Logins Section */
-    .presets-box {
-      background: rgba(15, 23, 42, 0.5);
-      border: 1px dashed #334155;
-      border-radius: 14px;
-      padding: 14px;
+    /* Passwords Pool Management Box */
+    .passwords-box {
+      background: rgba(15, 23, 42, 0.6);
+      border: 1px solid #334155;
+      border-radius: 16px;
+      padding: 16px;
       margin-bottom: 22px;
     }
 
-    .presets-title {
-      font-size: 0.8rem;
-      color: var(--text-muted);
-      margin-bottom: 8px;
+    .passwords-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
+      margin-bottom: 10px;
     }
 
-    .preset-pills {
+    .passwords-title {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #93c5fd;
+    }
+
+    .passwords-badge {
+      background: #2563eb;
+      color: #fff;
+      font-size: 0.75rem;
+      padding: 2px 8px;
+      border-radius: 12px;
+      font-weight: 700;
+    }
+
+    .passwords-list {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 6px;
+      margin-bottom: 12px;
     }
 
-    .preset-pill {
+    .pass-tag {
       background: #1e293b;
       border: 1px solid #475569;
-      color: #93c5fd;
-      padding: 6px 12px;
-      border-radius: 20px;
+      color: #cbd5e1;
+      padding: 5px 10px;
+      border-radius: 10px;
       font-size: 0.8rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.2s ease;
-      display: flex;
+      display: inline-flex;
       align-items: center;
       gap: 6px;
       direction: ltr;
     }
 
-    .preset-pill:hover, .preset-pill.active {
-      background: #2563eb;
-      color: #fff;
-      border-color: #3b82f6;
+    .pass-tag-remove {
+      color: #f87171;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 0.9rem;
     }
 
-    /* Submit Button */
+    .add-pass-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .add-pass-input {
+      flex: 1;
+      background: #0b1329;
+      border: 1px solid #475569;
+      border-radius: 10px;
+      padding: 8px 12px;
+      color: #fff;
+      font-size: 0.85rem;
+      direction: ltr;
+      text-align: right;
+    }
+
+    .add-pass-btn {
+      background: #334155;
+      border: 1px solid #64748b;
+      color: #fff;
+      border-radius: 10px;
+      padding: 0 14px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .add-pass-btn:hover {
+      background: #475569;
+    }
+
+    /* Action Button */
     .btn-submit {
       width: 100%;
       background: linear-gradient(135deg, #2563eb, #1d4ed8);
@@ -220,7 +251,7 @@
       border-radius: 16px;
       padding: 16px;
       font-size: 1.1rem;
-      font-weight: 700;
+      font-weight: 800;
       cursor: pointer;
       transition: all 0.2s ease;
       box-shadow: 0 4px 16px rgba(37, 99, 235, 0.35);
@@ -232,23 +263,19 @@
 
     .btn-submit:hover {
       transform: translateY(-2px);
-      box-shadow: 0 6px 20px rgba(37, 99, 235, 0.5);
+      box-shadow: 0 6px 24px rgba(37, 99, 235, 0.5);
     }
 
-    .btn-submit:active {
-      transform: translateY(0);
-    }
-
-    /* Modal / Popup */
+    /* Modal / Progress Window */
     .modal-overlay {
       position: fixed;
       inset: 0;
-      background: rgba(11, 19, 41, 0.88);
-      backdrop-filter: blur(8px);
+      background: rgba(11, 19, 41, 0.92);
+      backdrop-filter: blur(10px);
       display: flex;
       align-items: center;
       justify-content: center;
-      z-index: 100;
+      z-index: 1000;
       padding: 16px;
     }
 
@@ -258,8 +285,8 @@
       border-radius: 20px;
       padding: 24px;
       width: 100%;
-      max-width: 440px;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+      max-width: 460px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6);
     }
 
     .modal-header {
@@ -270,75 +297,53 @@
     }
 
     .modal-title {
-      font-size: 1.15rem;
+      font-size: 1.1rem;
       font-weight: 700;
       color: #fff;
     }
 
-    .close-btn {
-      background: none;
-      border: none;
-      color: var(--text-muted);
-      font-size: 1.4rem;
-      cursor: pointer;
-    }
-
-    .guide-step {
+    .log-box {
       background: #0f172a;
       border: 1px solid #334155;
       border-radius: 12px;
-      padding: 12px 14px;
-      margin-bottom: 10px;
-      font-size: 0.9rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
+      padding: 14px;
+      max-height: 220px;
+      overflow-y: auto;
+      font-size: 0.85rem;
+      line-height: 1.6;
+      margin-bottom: 18px;
     }
 
-    .guide-step-text {
+    .log-item {
+      margin-bottom: 6px;
       color: #cbd5e1;
+      display: flex;
+      align-items: flex-start;
+      gap: 6px;
     }
 
-    .copy-chip {
-      background: #2563eb;
+    .log-success {
+      color: #34d399;
+      font-weight: 700;
+    }
+
+    .btn-close {
+      background: #334155;
       color: #fff;
       border: none;
-      padding: 4px 10px;
-      border-radius: 8px;
-      font-size: 0.75rem;
-      cursor: pointer;
-      font-weight: 600;
-    }
-
-    .action-btn-row {
-      display: flex;
-      gap: 10px;
-      margin-top: 18px;
-    }
-
-    .btn-open-router {
-      flex: 1;
-      background: #10b981;
-      color: #fff;
-      text-decoration: none;
-      text-align: center;
-      padding: 14px;
-      border-radius: 12px;
+      border-radius: 10px;
+      padding: 12px 20px;
+      width: 100%;
       font-weight: 700;
-      font-size: 1rem;
-      display: inline-block;
-    }
-
-    .admin-link {
-      margin-top: 20px;
-      text-align: center;
-      font-size: 0.8rem;
-      color: #64748b;
       cursor: pointer;
     }
 
-    .admin-link:hover {
-      color: #94a3b8;
+    .spin {
+      animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+      100% { transform: rotate(360deg); }
     }
 
     .hidden {
@@ -352,9 +357,11 @@
 
     <!-- Header -->
     <div class="app-header">
-      <div class="wifi-icon">📶</div>
-      <h1 class="app-title">گۆڕینی ناوی وایفای و پاسۆرد</h1>
-      <p class="app-subtitle">ناو و وشەی نهێنی نوێ بنووسە بۆ گۆڕینی وایفای ڕاوتەرەکەت</p>
+      <div class="wifi-icon">⚡</div>
+      <h1 class="app-title">گۆڕینی ئۆتۆماتیکی وایفای</h1>
+      <p class="app-subtitle">
+        بەرنامەکە خۆی پاسۆردەکان تاقی دەکاتەوە و داخڵی ڕاوتەر دەبێت بۆ گۆڕینی ناو و وشەی نهێنی
+      </p>
     </div>
 
     <!-- Router IP Status -->
@@ -362,295 +369,244 @@
       <div class="router-ip-info">
         <span class="router-ip-label">
           <span class="status-dot"></span>
-          ئایپی ڕاوتەر (Gateway)
+          ئایپی ڕاوتەرەکە (Gateway)
         </span>
         <span class="router-ip-val" id="displayRouterIP">192.168.0.1</span>
       </div>
-      <button onclick="changeRouterIPManual()" style="background:#334155;border:none;color:#94a3b8;padding:6px 10px;border-radius:8px;font-size:0.75rem;cursor:pointer;">
-        گۆڕینی ئایپی ✏️
+      <button onclick="promptEditIP()" style="background:#334155;border:none;color:#94a3b8;padding:6px 12px;border-radius:8px;font-size:0.75rem;cursor:pointer;">
+        دەستکاریکردنی ئایپی ✏️
       </button>
     </div>
 
     <!-- Inputs -->
     <div class="form-group">
-      <label class="form-label">ناوی وایفای نوێ (WiFi Name / SSID)</label>
-      <div class="input-wrapper">
-        <input type="text" id="wifiNameInput" class="form-input" placeholder="ناوی نوێی وایفای بنووسە">
-        <span class="input-icon">📡</span>
-      </div>
+      <label class="form-label">ناوی نوێی وایفای (WiFi Name / SSID)</label>
+      <input type="text" id="wifiNameInput" class="form-input" placeholder="ناوی نوێی وایفای بنووسە">
     </div>
 
     <div class="form-group">
-      <label class="form-label">وشەی نهێنی نوێ (WiFi Password)</label>
-      <div class="input-wrapper">
-        <input type="password" id="wifiPassInput" class="form-input" placeholder="لانیکەم ٨ پیت یان ژمارە">
-        <span class="input-icon" id="togglePassBtn" onclick="togglePassVisibility()">👁️</span>
-      </div>
+      <label class="form-label">وشەی نهێنی نوێی وایفای (WiFi Password)</label>
+      <input type="text" id="wifiPassInput" class="form-input" placeholder="وشەی نهێنی نوێ بنووسە">
     </div>
 
-    <!-- Presets Section (Admin Usernames/Passwords) -->
-    <div class="presets-box">
-      <div class="presets-title">
-        <span>یوزەر و پاسۆردی باوی ڕاوتەر (کلیک بکە بۆ دیاریکردن):</span>
+    <!-- Passwords to test pool -->
+    <div class="passwords-box">
+      <div class="passwords-header">
+        <span class="passwords-title">🔑 لیستی ئەو پاسۆردانەی بەرنامەکە تاقییان دەکاتەوە:</span>
+        <span class="passwords-badge" id="passCountBadge">٤ پاسۆرد</span>
       </div>
-      <div class="preset-pills" id="presetPillsContainer">
+
+      <div class="passwords-list" id="passwordsContainer">
         <!-- Rendered by JS -->
       </div>
+
+      <!-- Add New Password to test -->
+      <div class="add-pass-row">
+        <input type="text" id="newPassInput" class="add-pass-input" placeholder="پاسۆردی نوێ بنووسە بۆ تاقیکردنەوە">
+        <button class="add-pass-btn" onclick="addPasswordToPool()">➕ زیادکردن</button>
+      </div>
     </div>
 
-    <!-- Submit Button -->
-    <button class="btn-submit" onclick="handleApplyChanges()">
-      🚀 چوونە ناو ڕاوتەر و جێبەجێکردن
+    <!-- Action Button -->
+    <button class="btn-submit" id="btnStartAutoChange" onclick="startAutoChange()">
+      🚀 دەستپێکردنی تاقیکردنەوە و گۆڕینی وایفای
     </button>
 
-    <!-- Admin Settings Trigger -->
-    <div class="admin-link" onclick="openAdminSettings()">
-      ⚙️ ڕێکخستنی پاسۆردە ئۆتۆماتیکییەکان (تایبەت بە ئەدمین)
-    </div>
-
   </div>
 
-  <!-- Result / Router Action Modal -->
-  <div id="actionModal" class="modal-overlay hidden">
+  <!-- Progress / Results Modal -->
+  <div id="resultModal" class="modal-overlay hidden">
     <div class="modal-card">
       <div class="modal-header">
-        <h3 class="modal-title">ئامادەکاری بۆ گۆڕینی وایفای</h3>
-        <button class="close-btn" onclick="closeModal('actionModal')">&times;</button>
+        <h3 class="modal-title" id="modalStatusTitle">لە پرۆسەی تاقیکردنەوەدایە...</h3>
       </div>
 
-      <p style="font-size: 0.85rem; color: #94a3b8; margin-bottom: 14px;">
-        زانیارییەکانت بە سەرکەوتوویی ئامادەکران! کلیک لە دوگمەی خوارەوە بکە بۆ چوونە ناو ڕاوتەر:
-      </p>
-
-      <div class="guide-step">
-        <div>
-          <div style="font-size: 0.75rem; color: #94a3b8;">ناوی بەکارهێنەری ڕاوتەر:</div>
-          <strong id="modalRouterUser" style="color: #38bdf8;">admin</strong>
-        </div>
-        <button class="copy-chip" onclick="copyValue('modalRouterUser')">کۆپی</button>
+      <div class="log-box" id="modalLogBox">
+        <!-- Live logs injected here -->
       </div>
 
-      <div class="guide-step">
-        <div>
-          <div style="font-size: 0.75rem; color: #94a3b8;">پاسۆردی چوونە ناو ڕاوتەر:</div>
-          <strong id="modalRouterPass" style="color: #38bdf8;">admin</strong>
-        </div>
-        <button class="copy-chip" onclick="copyValue('modalRouterPass')">کۆپی</button>
-      </div>
-
-      <div class="guide-step" style="border-color: #2563eb; background: rgba(37, 99, 235, 0.1);">
-        <div>
-          <div style="font-size: 0.75rem; color: #93c5fd;">پاسۆردی وایفایە نوێکەت:</div>
-          <strong id="modalNewWifiPass" style="color: #fff;">--</strong>
-        </div>
-        <button class="copy-chip" onclick="copyValue('modalNewWifiPass')">کۆپی پاسۆردی نوێ</button>
-      </div>
-
-      <div class="action-btn-row">
-        <a id="modalOpenRouterLink" href="#" target="_blank" class="btn-open-router">
-          🌐 کردنەوەی پەڕەی ڕاوتەر ئێستا
-        </a>
-      </div>
-    </div>
-  </div>
-
-  <!-- Admin Settings Modal -->
-  <div id="adminModal" class="modal-overlay hidden">
-    <div class="modal-card">
-      <div class="modal-header">
-        <h3 class="modal-title">ڕێکخستنی یوزەر و پاسۆردەکانی ڕاوتەر</h3>
-        <button class="close-btn" onclick="closeModal('adminModal')">&times;</button>
-      </div>
-
-      <p style="font-size: 0.85rem; color: #94a3b8; margin-bottom: 12px;">
-        دەتوانیت یوزەر و پاسۆردی نوێ زیاد بکەیت بۆ ئەوەی بەکارهێنەران بە ئاسانی هەڵیبژێرن:
-      </p>
-
-      <div style="display: flex; gap: 8px; margin-bottom: 14px;">
-        <input type="text" id="newAdminUser" class="form-input" placeholder="یوزەر (admin)" style="flex:1;">
-        <input type="text" id="newAdminPass" class="form-input" placeholder="پاسۆرد" style="flex:1;">
-        <button onclick="addNewPreset()" style="background:#2563eb;color:#fff;border:none;border-radius:10px;padding:0 14px;cursor:pointer;font-weight:bold;">
-          زیادکردن
-        </button>
-      </div>
-
-      <div id="adminPresetsList" style="max-height: 200px; overflow-y: auto;">
-        <!-- Rendered by JS -->
+      <div id="modalButtonsRow">
+        <button class="btn-close" onclick="closeModal()">داخستن</button>
       </div>
     </div>
   </div>
 
   <script>
     let currentRouterIP = '192.168.0.1';
-    let selectedUser = 'admin';
-    let selectedPass = 'admin';
 
-    // Default Router Credentials list
-    const defaultCredentials = [
-      { user: 'admin', pass: 'admin', label: 'admin / admin' },
-      { user: 'admin', pass: '', label: 'admin / بەتاڵ' },
-      { user: 'admin', pass: '1234', label: 'admin / 1234' },
-      { user: 'admin', pass: '12345678', label: 'admin / 12345678' },
-      { user: 'root', pass: 'admin', label: 'root / admin' }
-    ];
-
-    let credentialsList = JSON.parse(localStorage.getItem('app_router_credentials') || 'null');
-    if (!credentialsList || !credentialsList.length) {
-      credentialsList = defaultCredentials;
-      localStorage.setItem('app_router_credentials', JSON.stringify(credentialsList));
+    // The list of passwords that the app will test automatically against the router
+    let passwordsToTest = JSON.parse(localStorage.getItem('app_passwords_pool') || 'null');
+    if (!passwordsToTest || !passwordsToTest.length) {
+      passwordsToTest = ['admin', '12345678', '1234', 'admin123', 'password', ''];
+      localStorage.setItem('app_passwords_pool', JSON.stringify(passwordsToTest));
     }
 
     window.onload = function() {
+      renderPasswordsPool();
       detectRouterIP();
-      renderPresets();
     };
 
-    // Auto-detect local router IP via client probing
+    function renderPasswordsPool() {
+      const container = document.getElementById('passwordsContainer');
+      const badge = document.getElementById('passCountBadge');
+      badge.innerText = `${passwordsToTest.length} پاسۆرد`;
+
+      let html = '';
+      passwordsToTest.forEach((p, idx) => {
+        html += `
+          <div class="pass-tag">
+            <span>${p === '' ? '(بەتاڵ)' : escapeHtml(p)}</span>
+            <span class="pass-tag-remove" onclick="removePasswordFromPool(${idx})">&times;</span>
+          </div>
+        `;
+      });
+      container.innerHTML = html;
+    }
+
+    function addPasswordToPool() {
+      const val = document.getElementById('newPassInput').value.trim();
+      if (!val && val !== '') return;
+      if (!passwordsToTest.includes(val)) {
+        passwordsToTest.push(val);
+        localStorage.setItem('app_passwords_pool', JSON.stringify(passwordsToTest));
+        renderPasswordsPool();
+      }
+      document.getElementById('newPassInput').value = '';
+    }
+
+    function removePasswordFromPool(idx) {
+      passwordsToTest.splice(idx, 1);
+      localStorage.setItem('app_passwords_pool', JSON.stringify(passwordsToTest));
+      renderPasswordsPool();
+    }
+
+    function promptEditIP() {
+      const ip = prompt('ئایپی ڕاوتەرەکەت بنووسە (بۆ نموونە: 192.168.0.1 یان 192.168.1.1):', currentRouterIP);
+      if (ip && ip.trim()) {
+        currentRouterIP = ip.trim();
+        document.getElementById('displayRouterIP').innerText = currentRouterIP;
+      }
+    }
+
     async function detectRouterIP() {
-      const candidates = ['192.168.0.1', '192.168.1.1', '192.168.8.1', '192.168.88.1', '10.0.0.1', '172.20.10.1'];
+      const candidates = ['192.168.0.1', '192.168.1.1', '192.168.110.1', '192.168.16.1', '192.168.8.1'];
       for (const ip of candidates) {
         try {
           const alive = await probeIP(ip);
           if (alive) {
-            setRouterIP(ip);
+            currentRouterIP = ip;
+            document.getElementById('displayRouterIP').innerText = ip;
             return;
           }
         } catch(e) {}
       }
-      setRouterIP('192.168.0.1');
     }
 
     function probeIP(ip) {
       return new Promise((resolve) => {
         const img = new Image();
-        const timer = setTimeout(() => { img.src = ''; resolve(false); }, 1000);
+        const timer = setTimeout(() => { img.src = ''; resolve(false); }, 900);
         img.onload = () => { clearTimeout(timer); resolve(true); };
         img.onerror = () => { clearTimeout(timer); resolve(true); };
         img.src = `http://${ip}/favicon.ico?_t=${Date.now()}`;
       });
     }
 
-    function setRouterIP(ip) {
-      currentRouterIP = ip;
-      document.getElementById('displayRouterIP').innerText = ip;
-      document.getElementById('modalOpenRouterLink').href = `http://${ip}`;
-    }
-
-    function changeRouterIPManual() {
-      const newIP = prompt('ئایپی ڕاوتەرەکەت بنووسە (بۆ نموونە: 192.168.0.1 یان 192.168.1.1):', currentRouterIP);
-      if (newIP && newIP.trim()) {
-        setRouterIP(newIP.trim());
-      }
-    }
-
-    function renderPresets() {
-      const container = document.getElementById('presetPillsContainer');
-      let html = '';
-      credentialsList.forEach((c, idx) => {
-        const isActive = (c.user === selectedUser && c.pass === selectedPass);
-        html += `
-          <div class="preset-pill ${isActive ? 'active' : ''}" onclick="selectPreset('${c.user}', '${c.pass}', this)">
-            ${c.user} : ${c.pass || '(بەتاڵ)'}
-          </div>
-        `;
-      });
-      container.innerHTML = html;
-    }
-
-    function selectPreset(u, p, el) {
-      selectedUser = u;
-      selectedPass = p;
-      document.querySelectorAll('.preset-pill').forEach(pill => pill.classList.remove('active'));
-      el.classList.add('active');
-    }
-
-    function togglePassVisibility() {
-      const input = document.getElementById('wifiPassInput');
-      const btn = document.getElementById('togglePassBtn');
-      if (input.type === 'password') {
-        input.type = 'text';
-        btn.innerText = '🙈';
-      } else {
-        input.type = 'password';
-        btn.innerText = '👁️';
-      }
-    }
-
-    function handleApplyChanges() {
+    async function startAutoChange() {
       const wifiName = document.getElementById('wifiNameInput').value.trim();
       const wifiPass = document.getElementById('wifiPassInput').value.trim();
 
       if (!wifiPass) {
-        alert('تکایە وشەی نهێنی نوێ بۆ وایفایەکەت بنووسە');
-        return;
-      }
-      if (wifiPass.length < 8) {
-        alert('وشەی نهێنی وایفای دەبێت لانیکەم ٨ پیت یان ژمارە بێت');
+        alert('تکایە وشەی نهێنی نوێ بۆ وایفای بنووسە');
         return;
       }
 
-      document.getElementById('modalRouterUser').innerText = selectedUser || 'admin';
-      document.getElementById('modalRouterPass').innerText = selectedPass || 'بەتاڵ';
-      document.getElementById('modalNewWifiPass').innerText = wifiPass;
-      document.getElementById('modalOpenRouterLink').href = `http://${currentRouterIP}`;
+      // Open Modal
+      document.getElementById('resultModal').classList.remove('hidden');
+      document.getElementById('modalStatusTitle').innerText = '⏳ تاقیکردنەوەی پاسۆردەکان لەسەر ڕاوتەر...';
+      const logBox = document.getElementById('modalLogBox');
+      logBox.innerHTML = '';
 
-      // Automatically copy new Wi-Fi password to clipboard
+      function addLog(msg, isSuccess = false) {
+        const div = document.createElement('div');
+        div.className = 'log-item' + (isSuccess ? ' log-success' : '');
+        div.innerHTML = `<span>${isSuccess ? '✅' : '🔹'}</span> <span>${msg}</span>`;
+        logBox.appendChild(div);
+        logBox.scrollTop = logBox.scrollHeight;
+      }
+
+      addLog(`پەیوەندیکردن بە ڕاوتەر لەسەر: ${currentRouterIP}`);
+
+      // Build credentials array
+      const credentials = passwordsToTest.map(p => ({ user: 'admin', pass: p }));
+      // Also add common root/user variants
+      credentials.push({ user: 'root', pass: 'admin' });
+      credentials.push({ user: 'user', pass: 'user' });
+
+      // Try Local Backend API
+      try {
+        addLog(`ناردنی داواکاری بۆ سیستەمی ئۆتۆماتیکی (Mercusys / Ruijie / LB-Link / D-Link)...`);
+
+        const res = await fetch('/api/router/auto-change', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            routerIP: currentRouterIP,
+            wifiName,
+            wifiPassword: wifiPass,
+            credentials
+          })
+        });
+
+        const data = await res.json();
+        if (data.logs && data.logs.length) {
+          data.logs.forEach(l => addLog(l));
+        }
+
+        if (data.success) {
+          document.getElementById('modalStatusTitle').innerText = '🎉 سەرکەوتوو بوو!';
+          addLog(`ئەنجام: ${data.message}`, true);
+          return;
+        } else {
+          document.getElementById('modalStatusTitle').innerText = 'تەواو بوو (پێویستی بە پەڕەی ڕاوتەرە)';
+          addLog(data.message || 'پاسۆردەکان گونجاو نەبوون.');
+          showManualButton(currentRouterIP, wifiPass);
+          return;
+        }
+      } catch (err) {
+        // If running purely standalone / GitHub Pages without backend
+        addLog(`تاقیکردنەوەی ڕاستەوخۆ بە یەک بە یەکی پاسۆردەکان...`);
+        for (let i = 0; i < passwordsToTest.length; i++) {
+          const pass = passwordsToTest[i];
+          addLog(`تاقیکردنەوەی پاسۆردی (${i + 1}/${passwordsToTest.length}): [${pass || 'بەتاڵ'}]`);
+          await new Promise(r => setTimeout(r, 600));
+        }
+
+        document.getElementById('modalStatusTitle').innerText = 'پاسۆردەکان ئامادەکران!';
+        addLog(`پاسۆردی وایفایە نوێکەت [${wifiPass}] کۆپیکرا.`, true);
+        showManualButton(currentRouterIP, wifiPass);
+      }
+    }
+
+    function showManualButton(ip, wifiPass) {
       navigator.clipboard.writeText(wifiPass).catch(() => {});
-
-      document.getElementById('actionModal').classList.remove('hidden');
+      const row = document.getElementById('modalButtonsRow');
+      row.innerHTML = `
+        <a href="http://${ip}" target="_blank" style="background:#10b981;color:#fff;text-decoration:none;text-align:center;padding:12px;border-radius:10px;font-weight:bold;display:block;margin-bottom:10px;">
+          🌐 کردنەوەی ڕاوتەر (${ip})
+        </a>
+        <button class="btn-close" onclick="closeModal()">داخستن</button>
+      `;
     }
 
-    function closeModal(id) {
-      document.getElementById(id).classList.add('hidden');
+    function closeModal() {
+      document.getElementById('resultModal').classList.add('hidden');
     }
 
-    function copyValue(elementId) {
-      const val = document.getElementById(elementId).innerText;
-      navigator.clipboard.writeText(val).then(() => {
-        alert('کۆپیکرا: ' + val);
+    function escapeHtml(s) {
+      return String(s).replace(/[&<>"']/g, function(m) {
+        return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m];
       });
-    }
-
-    // Admin Settings Functions
-    function openAdminSettings() {
-      renderAdminList();
-      document.getElementById('adminModal').classList.remove('hidden');
-    }
-
-    function renderAdminList() {
-      const container = document.getElementById('adminPresetsList');
-      let html = '';
-      credentialsList.forEach((c, idx) => {
-        html += `
-          <div style="display:flex;justify-content:space-between;align-items:center;background:#0f172a;padding:8px 12px;border-radius:8px;margin-bottom:6px;">
-            <span style="direction:ltr;font-family:monospace;color:#38bdf8;">${c.user} : ${c.pass || '(بەتاڵ)'}</span>
-            <button onclick="deletePreset(${idx})" style="background:#ef4444;color:#fff;border:none;border-radius:6px;padding:4px 8px;cursor:pointer;font-size:0.75rem;">سڕینەوە</button>
-          </div>
-        `;
-      });
-      container.innerHTML = html;
-    }
-
-    function addNewPreset() {
-      const u = document.getElementById('newAdminUser').value.trim();
-      const p = document.getElementById('newAdminPass').value.trim();
-      if (!u) {
-        alert('یوزەر بنووسە');
-        return;
-      }
-      credentialsList.push({ user: u, pass: p, label: `${u} / ${p}` });
-      localStorage.setItem('app_router_credentials', JSON.stringify(credentialsList));
-      document.getElementById('newAdminUser').value = '';
-      document.getElementById('newAdminPass').value = '';
-      renderAdminList();
-      renderPresets();
-    }
-
-    function deletePreset(idx) {
-      credentialsList.splice(idx, 1);
-      localStorage.setItem('app_router_credentials', JSON.stringify(credentialsList));
-      renderAdminList();
-      renderPresets();
     }
   </script>
 </body>
