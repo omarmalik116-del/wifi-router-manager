@@ -489,7 +489,24 @@
     }
 
     async function detectRouterIP() {
-      const candidates = ['192.168.0.1', '192.168.1.1', '192.168.110.1', '192.168.16.1', '192.168.8.1'];
+      // 1. First fetch backend network status (gets real gateway like 192.168.32.1, 192.168.0.1)
+      try {
+        const res = await fetch('/api/network/status');
+        if (res.ok) {
+          const json = await res.json();
+          if (json.data && json.data.routerIP) {
+            currentRouterIP = json.data.routerIP;
+            document.getElementById('displayRouterIP').innerText = currentRouterIP;
+            if (json.data.wifiSSID) {
+              document.getElementById('wifiNameInput').placeholder = 'ئێستا: ' + json.data.wifiSSID;
+            }
+            return;
+          }
+        }
+      } catch(e) {}
+
+      // 2. Client-side probe fallback
+      const candidates = ['192.168.32.1', '192.168.0.1', '192.168.1.1', '192.168.110.1', '192.168.16.1', '192.168.8.1'];
       for (const ip of candidates) {
         try {
           const alive = await probeIP(ip);
